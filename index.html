@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIN &amp; LLPIN Checker — FileSure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">FS</span>
+        <span class="brand-name">FileSure</span>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="brand-tool">CIN &amp; LLPIN Checker</span>
+      </div>
+      <a class="topbar-link" href="https://filesure.in" target="_blank" rel="noopener noreferrer">filesure.in</a>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="intro">
+      <h1>Check Indian Company CINs &amp; LLPINs</h1>
+      <p class="subtitle">
+        Paste one or more 21-character CINs or LLPINs below, one per line. We’ll validate each number and decode its entity type, listing status, state, incorporation year, and company structure.
+      </p>
+    </section>
+
+    <section class="input-section" aria-label="Identifier input">
+      <div class="input-header">
+        <label for="cin-input" class="input-label">Paste CINs or LLPINs</label>
+        <div class="input-actions">
+          <button type="button" id="sample-btn" class="btn-text">Load sample list</button>
+          <button type="button" id="clear-btn" class="btn-text" hidden>Clear</button>
+        </div>
+      </div>
+      <textarea
+        id="cin-input"
+        class="cin-textarea"
+        rows="6"
+        spellcheck="false"
+        autocomplete="off"
+        placeholder="L17110MH1973PLC019786&#10;U72900KA2015PTC080452&#10;AAA-1234"
+      ></textarea>
+      <div class="input-footer">
+        <span id="line-count" class="muted-text">0 lines</span>
+        <span class="muted-text">Runs locally in your browser · No data uploaded</span>
+      </div>
+    </section>
+
+    <section id="results-section" class="results-section" aria-live="polite" hidden>
+      <div class="results-toolbar">
+        <div class="summary-stats" id="summary-stats"></div>
+        <div class="toolbar-right">
+          <div class="filter-group" role="tablist" aria-label="Filter results">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-filter="valid" role="tab" aria-selected="false">Valid</button>
+            <button type="button" class="filter-btn" data-filter="invalid" role="tab" aria-selected="false">Invalid</button>
+          </div>
+          <button type="button" id="export-csv-btn" class="btn-secondary">Export CSV</button>
+        </div>
+      </div>
+
+      <div id="long-list-notice" class="notice-banner" hidden></div>
+
+      <div class="table-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Identifier</th>
+              <th>Status</th>
+              <th>Entity</th>
+              <th>Listing</th>
+              <th>State / UT</th>
+              <th>Year</th>
+              <th>Company Type</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="mobile-cards" class="mobile-cards"></div>
+    </section>
+
+    <section id="empty-state" class="empty-state">
+      <div class="format-guide">
+        <h2>Format Reference</h2>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <div class="guide-title">CIN (21 characters)</div>
+            <code class="guide-code">L 17110 MH 1973 PLC 019786</code>
+            <ul class="guide-list">
+              <li><strong>L / U</strong> — Listed or Unlisted</li>
+              <li><strong>17110</strong> — 5-digit industry code</li>
+              <li><strong>MH</strong> — State / UT of registration</li>
+              <li><strong>1973</strong> — Year of incorporation</li>
+              <li><strong>PLC</strong> — Company type (PLC, PTC, OPC, GOI…)</li>
+              <li><strong>019786</strong> — 6-digit ROC number</li>
+            </ul>
+          </div>
+          <div class="guide-card">
+            <div class="guide-title">LLPIN (8 characters)</div>
+            <code class="guide-code">AAA-1234</code>
+            <ul class="guide-list">
+              <li><strong>AAA</strong> — 3 uppercase letters</li>
+              <li><strong>-</strong> — Hyphen separator</li>
+              <li><strong>1234</strong> — 4-digit registration number</li>
+              <li>LLPs are always unlisted; state and year are not encoded in the LLPIN.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Built for CAs, lawyers, and founders.</span>
+      <span>MCA CIN &amp; LLPIN format validator</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
