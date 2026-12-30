@@ -1,33 +1,76 @@
 # CIN & LLPIN Checker
 
-A clean, browser-based tool to validate and decode Indian **Corporate Identity Numbers (CIN)** and **LLP Identification Numbers (LLPIN)**, built for CAs, lawyers, and founders.
+A simple web tool to check and decode Indian **CINs** (Corporate Identity Numbers) and **LLPINs** (LLP Identification Numbers). Built for CAs, lawyers, and founders.
 
-**Live Demo:** https://sarthakrr.github.io/cin-checker/
+- **Live site:** https://sarthakrr.github.io/cin-checker/
+- **Repo:** https://github.com/sarthakrr/cin-checker
 
 ## What it does
-Paste one or more CINs or LLPINs (one per line) and get an instant breakdown for each:
-- **Valid or Invalid** — with exact, human-readable error messages (wrong length, invalid state/UT code, out-of-range year, unrecognized company type, or missing hyphen in LLPIN)
-- **Entity** — Company or LLP
-- **Listing Status** — Listed or Unlisted
-- **State / UT** — Decoded from the 2-letter ROC state code
-- **Year of Incorporation** — 4-digit year
-- **Company Type** — Public Limited, Private Limited, One Person Company (OPC), Government Company, Section 8, LLP, etc.
 
-## Features
-- Live parsing as you type or paste (runs 100% in the browser, no data uploaded)
-- **All / Valid / Invalid** filter tabs
-- **Export CSV** for bulk lists
-- Responsive layout: table view on desktop/laptop, card view on mobile
-- Handles empty states (shows format reference) and very long lists (500+ entries)
+Paste a list of CINs or LLPINs (one per line) and it tells you:
+- Whether each one is valid or invalid (and exactly what's wrong if it's invalid)
+- Company or LLP
+- Listed or unlisted
+- State / UT of registration
+- Year of incorporation
+- Company type (Public, Private, OPC, Government, Section 8, LLP, etc.)
 
-## Project Structure
-- `index.html` — Page structure and format reference
-- `styles.css` — Editorial, warm-paper UI styling and responsive layout
-- `parser.js` — CIN (21-char) and LLPIN (`AAA-1234`) validation and decoding logic
-- `app.js` — UI state, filtering, and CSV export
-- `tests/parser.test.mjs` — Unit tests using Node's built-in test runner
+Everything runs in the browser. Nothing is sent to a server, and you can filter by Valid/Invalid or export the results as a CSV.
 
-## Running Tests
+## How it works
+
+```mermaid
+flowchart TD
+    A["Paste CINs / LLPINs"] --> B["app.js reads textarea"]
+    B --> C["parser.js: parseBatch()"]
+    C --> D{"Empty?"}
+    D -- Yes --> E["Show format guide"]
+    D -- No --> F["Split lines & parseIdentifier()"]
+    F --> G{"Has '-' or starts\nwith 3 letters?"}
+    G -- Yes --> H["parseLLPIN()"]
+    G -- No --> I["parseCIN()"]
+    H --> J["Render table (desktop) / cards (mobile)"]
+    I --> J
+```
+
+## CIN & LLPIN format
+
+**CIN (21 characters)** — e.g. `L17110MH1973PLC019786`
+```text
+L   17110   MH   1973   PLC   019786
+│     │      │     │     │       └─ 6-digit ROC registration number
+│     │      │     │     └───────── Company type (PLC, PTC, OPC, GOI, ...)
+│     │      │     └─────────────── Year of incorporation
+│     │      └───────────────────── State / UT code (MH = Maharashtra)
+│     └──────────────────────────── 5-digit industry code
+└────────────────────────────────── L = Listed, U = Unlisted
+```
+
+**LLPIN (8 characters)** — e.g. `AAA-1234`
+```text
+AAA  -  1234
+ │   │    └─ 4-digit registration number
+ │   └────── Hyphen
+ └────────── 3 uppercase letters
+```
+*(LLPs are always unlisted; state and year aren't encoded in the LLPIN.)*
+
+## Files
+
+- `index.html` — page layout and format reference
+- `styles.css` — styling and mobile card layout
+- `parser.js` — CIN/LLPIN validation and decoding
+- `app.js` — live updates, filtering, and CSV export
+- `tests/parser.test.mjs` — unit tests
+- `ai-chats/chat.md` — exported AI chat history
+
+## Running locally
+
+```bash
+python3 -m http.server 8000
+```
+
+Run tests:
 ```bash
 node --test tests/parser.test.mjs
 ```
